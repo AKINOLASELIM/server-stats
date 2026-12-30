@@ -18,7 +18,7 @@ size_available=$(df -h / | tail -n 1 | tr -s ' ' | cut -d ' ' -f 4)
 size_used_percent=$(df -h / | tail -n 1 | tr -s ' ' | cut -d ' ' -f 5)
 #___________________CPU Usage______________________________________________________________________________
 
-idle=$(top -b -n 1 | grep "Cpu(s)" | tr -s ' ' | cut -d ' ' -f 8 | cut -d '.' -f 1)
+idle=$(top -bn1 | grep "Cpu(s)" | cut -d ',' -f 4 | tr -d ' ' | cut -d '.' -f 1)
 
 cpu_used=$(( 100 - $idle ))
 
