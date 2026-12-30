@@ -29,6 +29,18 @@ cpu_top_process=$(ps -eo pid,user,%cpu,comm --sort=-%cpu | head -n 6)
 
 disk_top_process=$(ps -eo pid,user,%mem,comm --sort=-%mem | head -n 6)
 
+#___________________User and machine uptime______________________________________________________
+
+user=$(whoami)
+uptime=$(uptime | cut -d ' ' -f 1-5 | tr ',' '\t')
+echo "User: $user"
+
+echo
+
+echo "Uptime: $uptime"
+
+echo
+
 echo "total memory:" "$total_memory MB"
 
 echo
